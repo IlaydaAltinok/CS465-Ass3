@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CS465 · Surface Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><strong>Surface Studio</strong><span>CS465 / 03</span></header>
+  <main>
+    <canvas aria-label="Tel kafes test küresi"></canvas>
+    <aside>
+      <small>01 / RENDERING</small>
+      <h1>Wireframe</h1>
+      <p>Test küresi · Sabit kamera</p>
+      <label>Çizgi rengi <input type="color" value="#63e6c2" id="color"></label>
+      <label>Izgara sıklığı <output id="count">24</output></label>
+      <input type="range" min="8" max="64" step="4" value="24" id="steps" aria-label="Izgara sıklığı">
+      <p id="status" role="status">WebGL 2 yükleniyor…</p>
+    </aside>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

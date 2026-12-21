@@ -1,0 +1,19 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #101822; color: #eff5fc; font: 16px system-ui }
+header, label { display: flex; justify-content: space-between; align-items: center }
+header { height: 64px; padding: 0 5vw; border-bottom: 1px solid #293745 }
+main { display: grid; grid-template-columns: minmax(0,1fr) 320px }
+canvas { width: 100%; height: calc(100dvh - 64px); display: block }
+aside { padding: 48px 28px }
+span, small, output { color: #63e6c2; letter-spacing: .1em }
+p { color: #adbdce; overflow-wrap: anywhere }
+h1 { margin: 12px 0 }
+label { margin: 32px 0 12px }
+input { accent-color: #63e6c2; cursor: pointer }
+input[type=range] { width: 100% }
+#status { font: 14px monospace; margin-top: 36px }
+@media (max-width: 720px) {
+  main { grid-template-columns: 1fr }
+  canvas { height: 48dvh }
+  aside { padding: 24px }
+}
