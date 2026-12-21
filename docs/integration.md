@@ -1,6 +1,6 @@
 # Geometry and camera integration
 
-Replace the two debug imports in src/main.js when the real modules are ready.
+src/main.js uses makeMesh from src/geometry.js and createCamera from src/camera.js.
 Call renderer.setMesh(mesh) only when the shape changes. Call
 renderer.render(camera, modelMatrix, rgb) after any visible change.
 

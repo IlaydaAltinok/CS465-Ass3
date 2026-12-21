@@ -15,13 +15,26 @@
   </header>
   <main>
     <section>
-      <div class="scene"><span>01</span> Test sphere</div>
+      <div class="scene"><span id="number">01</span><b id="object">Ellipsoid</b></div>
       <div id="badge"></div>
-      <canvas aria-label="Shading test sphere"></canvas>
+      <canvas aria-label="Interactive superquadric"></canvas>
+      <div id="camera"><button type="button" id="home">Reset view</button>
+        Drag to orbit · Shift-drag or right-drag to pan · Scroll to zoom
+      </div>
       <p id="status" role="status">Loading WebGL 2…</p>
     </section>
     <aside>
       <form id="controls">
+        <h2>Surface</h2>
+        <div class="modes">
+          <label><input type="radio" name="surface" value="ellipsoid" checked>Ellipsoid</label>
+          <label><input type="radio" name="surface" value="toroid">Toroid</label>
+        </div>
+        <details open><summary>Size and shape</summary>
+          <div id="axes"></div>
+          <div id="tube"></div>
+          <div id="exponents"></div>
+        </details>
         <h2>Shading</h2>
         <div class="modes">
           <label><input type="radio" name="mode" value="wireframe">Wireframe</label>

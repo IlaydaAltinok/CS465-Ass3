@@ -15,7 +15,10 @@ button:hover, select:hover, .modes label:hover { background:#2a3c4d }
 #notice { font-size:12px; color:var(--muted) }
 main { display:grid; grid-template-columns:minmax(0,1fr) 368px }
 section { position:relative; min-width:0 }
-canvas { display:block; width:100%; height:calc(100dvh - 66px) }
+#camera { position:absolute; bottom:44px; left:24px; right:12px; color:var(--muted); font-size:12px; pointer-events:none }
+#home { pointer-events:auto; margin-right:8px; padding:4px 8px }
+canvas:active { cursor:grabbing }
+canvas { touch-action:none; cursor:grab; display:block; width:100%; height:calc(100dvh - 66px) }
 .scene, #badge, #status { position:absolute; pointer-events:none }
 .scene { left:24px; top:22px; gap:10px; font-weight:600 }
 .scene span, #badge, output, #hex, #status { font:12px ui-monospace,Consolas,monospace }
@@ -65,6 +68,7 @@ select { padding:5px 10px; min-width:128px }
   canvas { height:41dvh }
   aside { height:auto; border:0; padding:18px }
   .scene, #badge { top:10px; font-size:11px }
+  #camera { left:12px; bottom:26px; font-size:11px }
   .scene, #status { left:12px }
   #badge { right:12px }
   #status { bottom:8px }

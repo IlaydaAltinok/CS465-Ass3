@@ -1,7 +1,7 @@
 import { setupControls } from './ui/renderingControls.js';
 import { Renderer } from './rendering/renderer.js';
-import { createTestSphere } from './debug/testMesh.js';
-import { testCamera } from './debug/testCamera.js';
+import { makeMesh } from './geometry.js';
+import { createCamera } from './camera.js';
 
 const canvas = document.querySelector('canvas');
 const status = document.querySelector('#status');
@@ -9,19 +9,24 @@ const status = document.querySelector('#status');
 async function start() {
   const renderer = new Renderer(canvas);
   await renderer.initialize();
-  const c = Math.cos(0.4), s = Math.sin(0.4);
-  const model = new Float32Array([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]);
+  const model = new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]);
+  const camera = createCamera(canvas, draw);
+  document.querySelector('#home').addEventListener('click', () => {
+    camera.reset();
+    draw();
+  });
+  document.querySelector('#controls').addEventListener('reset', camera.reset);
   let options, mesh;
   let pending;
   const save = document.querySelector('#save');
   const notice = document.querySelector('#notice');
 
   function draw() {
-    renderer.render(testCamera(canvas.width / canvas.height), model, options.color, options);
+    renderer.render(camera.matrices(), model, options.color, options);
   }
   setupControls(next => {
-    if (next.steps !== options?.steps) {
-      mesh = createTestSphere(next.steps);
+    if (!options || Object.keys(next.geometry).some(key => next.geometry[key] !== options.geometry[key])) {
+      mesh = makeMesh(next.geometry);
       renderer.setMesh(mesh);
     }
     options = next;

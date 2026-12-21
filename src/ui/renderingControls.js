@@ -21,6 +21,12 @@ function slider(group, id, title, min, max, value, step = 1) {
 }
 
 export function setupControls(onChange, upload) {
+  slider('axes', 'sizeX', 'X half-width', .2, 3, 1.7, .05);
+  slider('axes', 'sizeY', 'Y half-height', .2, 3, .85, .05);
+  slider('axes', 'sizeZ', 'Z half-depth', .2, 3, 1.4, .05);
+  slider('tube', 'ring', 'Major / tube radius', 1.05, 5, 2, .05);
+  slider('exponents', 'latitude', 'Latitude exponent', .2, 3, .65, .05);
+  slider('exponents', 'longitude', 'Longitude exponent', .2, 3, 1.2, .05);
   slider('grid', 'steps', 'Grid density', 8, 64, 32, 4);
   slider('repeat', 'u', 'U repeat', 1, 8, 2);
   slider('repeat', 'v', 'V repeat', 1, 8, 1);
@@ -50,6 +56,11 @@ export function setupControls(onChange, upload) {
   }
   const number = id => get(id).valueAsNumber;
   function refresh() {
+    const surface = form.elements.surface.value;
+    const torus = surface === 'toroid';
+    get('tube').hidden = !torus;
+    get('number').textContent = torus ? '02' : '01';
+    get('object').textContent = torus ? 'Toroid' : 'Ellipsoid';
     const mode = form.elements.mode.value;
     get('shaded').disabled = mode === 'wireframe';
     get('presets').hidden = mode === 'wireframe';
@@ -66,7 +77,12 @@ export function setupControls(onChange, upload) {
       input.style.setProperty('--fill', 100 * (input.valueAsNumber - input.min) / (input.max - input.min) + '%');
     }
     onChange({
-      mode, steps: number('steps'),
+      mode,
+      geometry: {
+        surface, steps: number('steps'), ring: number('ring'),
+        x: number('sizeX'), y: number('sizeY'), z: number('sizeZ'),
+        latitude: number('latitude'), longitude: number('longitude')
+      },
       environment: get('scene').value, angle: number('angle'), metal: number('metal'),
       reflection: get('reflect').checked ? number('strength') : 0,
       color: get('color').value.slice(1).match(/../g).map(hex => parseInt(hex, 16) / 255),
