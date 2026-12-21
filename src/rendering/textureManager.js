@@ -4,7 +4,7 @@ export async function loadImageTexture(gl, url, panorama = false) {
   await image.decode();
   const limit = gl.getParameter(gl.MAX_TEXTURE_SIZE);
   if (!panorama && Math.max(image.naturalWidth, image.naturalHeight) > limit)
-    throw Error('Görselin her kenarı en fazla ' + limit + ' piksel olabilir.');
+    throw Error('Image dimensions cannot exceed ' + limit + ' pixels per side.');
   const texture = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, texture);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
@@ -19,7 +19,7 @@ export async function loadImageTexture(gl, url, panorama = false) {
     }
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
     gl.generateMipmap(gl.TEXTURE_2D);
-    if (gl.getError() !== gl.NO_ERROR) throw Error('Doku belleğe aktarılamadı.');
+    if (gl.getError() !== gl.NO_ERROR) throw Error('Could not upload the texture to the GPU.');
     return texture;
   } catch (error) {
     gl.deleteTexture(texture);

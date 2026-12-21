@@ -20,7 +20,7 @@ Open [captures.html](captures.html) on the same server to regenerate the two
 These fixed superellipsoid and supertoroid examples use the application's
 Phong shaders and UV textures, independently of the interactive test sphere.
 
-Enable Doku in Gouraud or Phong mode to select a texture. Local PNG, JPEG
+Enable Texture mapping in Gouraud or Phong mode to select a texture. Local PNG, JPEG
 and WebP files stay in the browser. Selecting a photo resets the tint to
 white and both repeat counts to one.
 

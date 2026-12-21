@@ -31,13 +31,13 @@ async function start() {
     if (request !== pending) {
       pending = request;
       save.disabled = Boolean(request);
-      notice.textContent = request ? 'Panorama yükleniyor…' : '';
+      notice.textContent = request ? 'Loading panorama…' : '';
       request?.then(() => {
         if (pending !== request) return;
         draw();
         notice.textContent = '';
       }).catch(() => {
-        if (pending === request) notice.textContent = 'Panorama yüklenemedi. Yansıma kapalı.';
+        if (pending === request) notice.textContent = 'Could not load the panorama. Reflections are off.';
       }).finally(() => {
         if (pending === request) {
           pending = undefined;
@@ -46,9 +46,9 @@ async function start() {
       });
     }
     const primitives = next.mode === 'wireframe'
-      ? mesh.wireframeIndices.length / 2 + ' çizgi'
-      : mesh.indices.length / 3 + ' üçgen';
-    status.textContent = mesh.positions.length / 3 + ' vertex · ' + primitives;
+      ? mesh.wireframeIndices.length / 2 + ' lines'
+      : mesh.indices.length / 3 + ' triangles';
+    status.textContent = mesh.positions.length / 3 + ' vertices · ' + primitives;
   }, file => renderer.setCustomTexture(file));
   save.addEventListener('click', () => {
     draw();

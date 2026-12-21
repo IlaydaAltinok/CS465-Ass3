@@ -66,7 +66,7 @@ try {
         ambient: ring ? 0.65 : 0.38, diffuse: ring ? 1 : 0.82, specular: 0.19, shine: 48,
         texture: ring ? 'wood' : 'earth', repeat: ring ? [3, 1] : [1, 1]
       });
-    if (renderer.gl.getError()) throw Error('WebGL çizim hatası');
+    if (renderer.gl.getError()) throw Error('WebGL rendering failed.');
     const link = document.createElement('a');
     const image = new Image();
     image.alt = name;

@@ -5,7 +5,7 @@ import { createTextures, loadImageTexture, loadMaterials } from './textureManage
 export class Renderer {
   constructor(canvas) {
     this.gl = canvas.getContext('webgl2');
-    if (!this.gl) throw Error('WebGL 2 kullanılamıyor.');
+    if (!this.gl) throw Error('WebGL 2 is unavailable.');
   }
 
   async initialize() {

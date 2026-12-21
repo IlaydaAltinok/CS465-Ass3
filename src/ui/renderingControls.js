@@ -1,11 +1,11 @@
 const get = id => document.getElementById(id);
 
 const presets = [
-  {name: 'Yeşim', color: '#63e6c2', ambient: .18, diffuse: .8, specular: .7, shine: 48, strength: .24, metal: 0},
-  {name: 'Altın', color: '#ffbf55', ambient: .21, diffuse: .72, specular: .88, shine: 92, strength: .78, metal: 1},
-  {name: 'Krom', color: '#e7efff', ambient: .14, diffuse: .55, specular: 1, shine: 120, strength: .92, metal: 1},
-  {name: 'Seramik', color: '#f5eade', ambient: .26, diffuse: .72, specular: .65, shine: 80, strength: .16, metal: 0},
-  {name: 'Mat', color: '#e57c60', ambient: .24, diffuse: .8, specular: .05, shine: 8, strength: 0, metal: 0}
+  {name: 'Jade', color: '#63e6c2', ambient: .18, diffuse: .8, specular: .7, shine: 48, strength: .24, metal: 0},
+  {name: 'Gold', color: '#ffbf55', ambient: .21, diffuse: .72, specular: .88, shine: 92, strength: .78, metal: 1},
+  {name: 'Chrome', color: '#e7efff', ambient: .14, diffuse: .55, specular: 1, shine: 120, strength: .92, metal: 1},
+  {name: 'Ceramic', color: '#f5eade', ambient: .26, diffuse: .72, specular: .65, shine: 80, strength: .16, metal: 0},
+  {name: 'Matte', color: '#e57c60', ambient: .24, diffuse: .8, specular: .05, shine: 8, strength: 0, metal: 0}
 ];
 
 function slider(group, id, title, min, max, value, step = 1) {
@@ -20,16 +20,16 @@ function slider(group, id, title, min, max, value, step = 1) {
 }
 
 export function setupControls(onChange, upload) {
-  slider('grid', 'steps', 'Izgara sıklığı', 8, 64, 32, 4);
-  slider('repeat', 'u', 'U tekrarı', 1, 8, 2);
-  slider('repeat', 'v', 'V tekrarı', 1, 8, 1);
-  slider('material', 'ambient', 'Ortam ışığı', 0, 1, 0.18, 0.01);
-  slider('material', 'diffuse', 'Yayınık yansıma', 0, 1, 0.8, 0.01);
-  slider('material', 'specular', 'Aynasal yansıma', 0, 1, 0.7, 0.01);
-  slider('material', 'shine', 'Parlaklık üssü', 1, 128, 48);
-  slider('material', 'metal', 'Metalik etki', 0, 1, 0, .01);
-  slider('reflection', 'strength', 'Yansıma', 0, 1, .24, .01);
-  slider('reflection', 'angle', 'Dönüş (°)', 0, 360, 0);
+  slider('grid', 'steps', 'Grid density', 8, 64, 32, 4);
+  slider('repeat', 'u', 'U repeat', 1, 8, 2);
+  slider('repeat', 'v', 'V repeat', 1, 8, 1);
+  slider('material', 'ambient', 'Ambient', 0, 1, 0.18, 0.01);
+  slider('material', 'diffuse', 'Diffuse', 0, 1, 0.8, 0.01);
+  slider('material', 'specular', 'Specular', 0, 1, 0.7, 0.01);
+  slider('material', 'shine', 'Shininess', 1, 128, 48);
+  slider('material', 'metal', 'Metallic tint', 0, 1, 0, .01);
+  slider('reflection', 'strength', 'Reflection strength', 0, 1, .24, .01);
+  slider('reflection', 'angle', 'Rotation (°)', 0, 360, 0);
   slider('light', 'x', 'X', -8, 8, -3, 0.1);
   slider('light', 'y', 'Y', -8, 8, 4, 0.1);
   slider('light', 'z', 'Z', -8, 8, 5, 0.1);
@@ -90,7 +90,7 @@ export function setupControls(onChange, upload) {
     const image = file.files[0];
     if (!image) return;
     file.disabled = texture.disabled = true;
-    feedback.textContent = 'Görsel okunuyor…';
+    feedback.textContent = 'Loading image…';
     try {
       await upload(image);
       texture.querySelector('[value=custom]').disabled = false;
@@ -102,7 +102,7 @@ export function setupControls(onChange, upload) {
     } catch (error) {
       file.value = '';
       feedback.textContent = error.name === 'EncodingError'
-        ? 'Görsel okunamadı. PNG, JPEG veya WebP seç.' : error.message;
+        ? 'Could not read the image. Choose a PNG, JPEG or WebP file.' : error.message;
     } finally {
       file.disabled = texture.disabled = false;
     }
