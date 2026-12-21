@@ -19,3 +19,17 @@ Open [captures.html](captures.html) on the same server to regenerate the two
 1600 × 1200 PNGs in [screenshots](screenshots). Click either preview to save it.
 These fixed superellipsoid and supertoroid examples use the application's
 Phong shaders and UV textures, independently of the interactive test sphere.
+
+Enable Doku in Gouraud or Phong mode to select a texture. Local PNG, JPEG
+and WebP files stay in the browser. Selecting a photo resets the tint to
+white and both repeat counts to one.
+
+## Texture credits
+
+- [Earth Day Map, Solar System Scope](https://www.solarsystemscope.com/textures/)
+  under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  The original map is included unchanged and projected onto a shaded
+  superellipsoid in the Earth capture.
+- [Marble 01](https://polyhaven.com/a/marble_01) and
+  [Wood Table 001](https://polyhaven.com/a/wood_table_001) from
+  [Poly Haven](https://polyhaven.com/license), CC0 diffuse maps.

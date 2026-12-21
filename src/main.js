@@ -27,7 +27,7 @@ async function start() {
       ? mesh.wireframeIndices.length / 2 + ' çizgi'
       : mesh.indices.length / 3 + ' üçgen';
     status.textContent = 'Test küresi · ' + mesh.positions.length / 3 + ' vertex · ' + primitives;
-  });
+  }, file => renderer.setCustomTexture(file));
   document.querySelector('#save').addEventListener('click', () => {
     draw();
     const link = document.createElement('a');

@@ -1,6 +1,6 @@
 import { loadProgram } from './shaderUtils.js';
 import { createMeshBuffers } from './meshBuffers.js';
-import { createTextures } from './textureManager.js';
+import { createTextures, loadImageTexture, loadMaterials } from './textureManager.js';
 
 export class Renderer {
   constructor(canvas) {
@@ -22,11 +22,23 @@ export class Renderer {
     }
     this.mesh = createMeshBuffers(gl);
     this.textures = createTextures(gl);
+    await loadMaterials(gl, this.textures);
     gl.enable(gl.DEPTH_TEST);
     gl.clearColor(0.035, 0.063, 0.095, 1);
   }
 
   setMesh(mesh) { this.mesh.update(mesh); }
+
+  async setCustomTexture(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const texture = await loadImageTexture(this.gl, url);
+      if (this.textures.custom) this.gl.deleteTexture(this.textures.custom);
+      this.textures.custom = texture;
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
 
   render(camera, modelMatrix, color, options = {mode: 'wireframe'}) {
     const gl = this.gl;

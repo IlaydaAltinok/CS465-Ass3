@@ -26,7 +26,17 @@
         <fieldset id="shaded">
           <label><small>02 / DOKU</small><input aria-label="Dokuyu etkinleştir" type="checkbox" id="mapped"></label>
           <fieldset id="mapping">
-            <label>Desen <select id="texture"><option value="checker">Dama</option><option value="waves">Dalga</option></select></label>
+            <label>Desen <select id="texture">
+              <option value="checker">Dama</option>
+              <option value="waves">Dalga</option>
+              <option value="marble">Mermer</option>
+              <option value="wood">Ahşap</option>
+              <option value="earth">Dünya</option>
+              <option value="custom" disabled>Kendi görselim</option>
+            </select></label>
+            <label for="file">Kendi görselini seç</label>
+            <input id="file" type="file" accept="image/png,image/jpeg,image/webp">
+            <div role="status" id="feedback"></div>
             <div id="repeat"></div>
           </fieldset>
           <details open><summary>03 / MALZEME</summary><div id="material"></div></details>

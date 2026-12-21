@@ -1,3 +1,34 @@
+export async function loadImageTexture(gl, url) {
+  const image = new Image();
+  image.src = url;
+  await image.decode();
+  const limit = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+  if (Math.max(image.naturalWidth, image.naturalHeight) > limit)
+    throw Error('Görselin her kenarı en fazla ' + limit + ' piksel olabilir.');
+  const texture = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  try {
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    if (gl.getError() !== gl.NO_ERROR) throw Error('Doku belleğe aktarılamadı.');
+    return texture;
+  } catch (error) {
+    gl.deleteTexture(texture);
+    throw error;
+  } finally {
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  }
+}
+
+export async function loadMaterials(gl, textures) {
+  const files = {earth: 'earth', marble: 'marble_01', wood: 'wood_table_001'};
+  await Promise.all(Object.entries(files).map(async ([key, file]) => {
+    const url = new URL('../../assets/textures/' + file + '.jpg', import.meta.url);
+    textures[key] = await loadImageTexture(gl, url);
+  }));
+}
+
 // Generate seamless textures once, including mip levels for distant texels.
 export function createTextures(gl) {
   const size = 256;

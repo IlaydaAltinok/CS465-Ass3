@@ -15,6 +15,8 @@ input, summary, select, button, .modes label { cursor: pointer }
 input { accent-color: #63e6c2 }
 input[type=range] { width: 100%; margin: 0 }
 input[type=color] { padding: 0; border: none; width: 40px }
+#file { max-width: 100% }
+#feedback { font-size: 13px; color: #adbdce; overflow-wrap: anywhere }
 input[type=checkbox] { width: 18px; height: 18px }
 .modes, footer { display: flex; gap: 4px; margin: 14px 0 20px }
 button, select, .modes label { background: #1c2b3b; color: inherit; border-radius: 6px; border: 0; padding: 9px; font: inherit }

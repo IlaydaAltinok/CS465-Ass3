@@ -11,7 +11,7 @@ function slider(group, id, title, min, max, value, step = 1) {
   get(group).append(label, input);
 }
 
-export function setupControls(onChange) {
+export function setupControls(onChange, upload) {
   slider('grid', 'steps', 'Izgara sıklığı', 8, 64, 32, 4);
   slider('repeat', 'u', 'U tekrarı', 1, 8, 2);
   slider('repeat', 'v', 'V tekrarı', 1, 8, 1);
@@ -42,7 +42,44 @@ export function setupControls(onChange) {
       repeat: [number('u'), number('v')]
     });
   }
-  form.addEventListener('input', refresh);
-  form.addEventListener('reset', () => queueMicrotask(refresh));
+  const file = get('file');
+  const texture = get('texture');
+  const feedback = get('feedback');
+  function applyTexture() {
+    const pattern = ['checker', 'waves'].includes(texture.value);
+    get('u').value = pattern ? 2 : 1;
+    get('v').value = 1;
+    get('color').value = pattern ? '#63e6c2' : '#ffffff';
+    refresh();
+  }
+  file.addEventListener('change', async () => {
+    const image = file.files[0];
+    if (!image) return;
+    file.disabled = texture.disabled = true;
+    feedback.textContent = 'Görsel okunuyor…';
+    try {
+      await upload(image);
+      texture.querySelector('[value=custom]').disabled = false;
+      if (file.files[0] === image) {
+        texture.value = 'custom';
+        feedback.textContent = '';
+        applyTexture();
+      }
+    } catch (error) {
+      file.value = '';
+      feedback.textContent = error.name === 'EncodingError'
+        ? 'Görsel okunamadı. PNG, JPEG veya WebP seç.' : error.message;
+    } finally {
+      file.disabled = texture.disabled = false;
+    }
+  });
+  form.addEventListener('input', event => {
+    if (event.target === texture) applyTexture();
+    else if (event.target !== file) refresh();
+  });
+  form.addEventListener('reset', () => {
+    feedback.textContent = '';
+    queueMicrotask(refresh);
+  });
   refresh();
 }

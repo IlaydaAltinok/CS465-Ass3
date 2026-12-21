@@ -9,8 +9,8 @@ function power(x, exponent) {
 function exampleMesh(ring) {
   const positions = [], normals = [], texCoords = [], indices = [];
   const columns = 256, rows = 160;
-  const e = ring ? 0.82 : 0.56;
-  const f = ring ? 0.75 : 0.62;
+  const e = ring ? 0.82 : 0.9;
+  const f = ring ? 0.75 : 0.88;
   for (let j = 0; j <= rows; j++) {
     const v = j / rows;
     const b = (v - 0.5) * Math.PI * (ring ? 2 : 1);
@@ -58,13 +58,13 @@ try {
   await renderer.initialize();
   main.replaceChildren();
   for (const ring of [false, true]) {
-    const name = ring ? 'supertoroid-waves' : 'superellipsoid-checker';
+    const name = ring ? 'supertoroid-wood' : 'superellipsoid-earth';
     renderer.setMesh(exampleMesh(ring));
-    renderer.render(testCamera(4/3), ring ? model(0.77, -0.36, 0.78) : model(0.4, -0.54, 0.85),
-      ring ? [1, 0.53, 0.25] : [0.26, 0.87, 0.85], {
+    renderer.render(testCamera(4/3), ring ? model(0.77, -0.36, 0.78) : model(0.36, 1.12, 1.02),
+      [1, 1, 1], {
         mode: 'phong', mapped: true, light: [-3, 4, 5],
-        ambient: 0.32, diffuse: 0.74, specular: 0.48, shine: 48,
-        texture: ring ? 'waves' : 'checker', repeat: [2, 1]
+        ambient: ring ? 0.65 : 0.38, diffuse: ring ? 1 : 0.82, specular: 0.19, shine: 48,
+        texture: ring ? 'wood' : 'earth', repeat: ring ? [3, 1] : [1, 1]
       });
     if (renderer.gl.getError()) throw Error('WebGL çizim hatası');
     const link = document.createElement('a');
