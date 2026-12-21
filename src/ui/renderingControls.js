@@ -1,6 +1,7 @@
 const get = id => document.getElementById(id);
 
 const presets = [
+  {name: 'Normal', color: '#ffffff', ambient: .2, diffuse: .75, specular: .25, shine: 32, strength: 0, metal: 0},
   {name: 'Jade', color: '#63e6c2', ambient: .18, diffuse: .8, specular: .7, shine: 48, strength: .24, metal: 0},
   {name: 'Gold', color: '#ffbf55', ambient: .21, diffuse: .72, specular: .88, shine: 92, strength: .78, metal: 1},
   {name: 'Chrome', color: '#e7efff', ambient: .14, diffuse: .55, specular: 1, shine: 120, strength: .92, metal: 1},
