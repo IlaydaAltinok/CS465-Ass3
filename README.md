@@ -14,3 +14,8 @@ Gouraud evaluates lighting per vertex, Phong per fragment.
 Both sample the texture per fragment and leave specular highlights untinted.
 
 See [integration notes](docs/integration.md) for mesh and camera formats.
+
+Open [captures.html](captures.html) on the same server to regenerate the two
+1600 × 1200 PNGs in [screenshots](screenshots). Click either preview to save it.
+These fixed superellipsoid and supertoroid examples use the application's
+Phong shaders and UV textures, independently of the interactive test sphere.
