@@ -16,3 +16,8 @@ Duplicate vertices at UV seams. Attribute locations are 0, 1 and 2 respectively.
 Use column-major Float32Array(16) for modelMatrix, camera.viewMatrix and
 camera.projectionMatrix. camera.position is a world-space Float32Array(3).
 RGB components are in [0,1].
+
+The optional fourth render argument is the settings object emitted by
+src/ui/renderingControls.js. Omit it for wireframe. Shaded modes use a
+world-space point light and require an invertible model transform.
+Texture patterns multiply the base color before adding specular highlights.

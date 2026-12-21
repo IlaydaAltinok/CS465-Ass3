@@ -9,15 +9,31 @@
 <body>
   <header><strong>Surface Studio</strong><span>CS465 / 03</span></header>
   <main>
-    <canvas aria-label="Tel kafes test küresi"></canvas>
-    <aside>
-      <small>01 / RENDERING</small>
-      <h1>Wireframe</h1>
-      <p>Test küresi · Sabit kamera</p>
-      <label>Çizgi rengi <input type="color" value="#63e6c2" id="color"></label>
-      <label>Izgara sıklığı <output id="count">24</output></label>
-      <input type="range" min="8" max="64" step="4" value="24" id="steps" aria-label="Izgara sıklığı">
+    <section>
+      <canvas aria-label="Gölgelendirme test küresi"></canvas>
       <p id="status" role="status">WebGL 2 yükleniyor…</p>
+    </section>
+    <aside>
+      <form id="controls">
+        <small>01 / GÖLGELENDİRME</small>
+        <div class="modes">
+          <label><input type="radio" name="mode" value="wireframe">Wireframe</label>
+          <label><input type="radio" name="mode" value="gouraud">Gouraud</label>
+          <label><input type="radio" name="mode" value="phong" checked>Phong</label>
+        </div>
+        <label>Renk <input type="color" value="#63e6c2" id="color"></label>
+        <div id="grid"></div>
+        <fieldset id="shaded">
+          <label><small>02 / DOKU</small><input aria-label="Dokuyu etkinleştir" type="checkbox" id="mapped"></label>
+          <fieldset id="mapping">
+            <label>Desen <select id="texture"><option value="checker">Dama</option><option value="waves">Dalga</option></select></label>
+            <div id="repeat"></div>
+          </fieldset>
+          <details open><summary>03 / MALZEME</summary><div id="material"></div></details>
+          <details><summary>04 / IŞIK KONUMU</summary><div id="light"></div></details>
+        </fieldset>
+        <footer><button type="reset">Sıfırla</button><button id="save" type="button">PNG indir ↓</button></footer>
+      </form>
     </aside>
   </main>
   <script type="module" src="src/main.js"></script>

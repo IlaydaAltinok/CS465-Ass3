@@ -1,7 +1,11 @@
 async function source(path) {
   const response = await fetch(new URL('../shaders/' + path, import.meta.url));
   if (!response.ok) throw Error(path + ' HTTP ' + response.status);
-  return response.text();
+  let code = await response.text();
+  for (const [directive, file] of code.matchAll(/^#include "([a-z]+\.glsl)"$/gm)) {
+    code = code.replace(directive, await source(file));
+  }
+  return code;
 }
 
 export async function loadProgram(gl, name) {

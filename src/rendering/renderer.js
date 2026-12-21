@@ -1,5 +1,6 @@
 import { loadProgram } from './shaderUtils.js';
 import { createMeshBuffers } from './meshBuffers.js';
+import { createTextures } from './textureManager.js';
 
 export class Renderer {
   constructor(canvas) {
@@ -9,31 +10,54 @@ export class Renderer {
 
   async initialize() {
     const gl = this.gl;
-    this.program = await loadProgram(gl, 'wireframe');
+    this.programs = {};
+    for (const mode of ['wireframe', 'gouraud', 'phong']) {
+      const program = await loadProgram(gl, mode);
+      const uniforms = {};
+      for (let i = 0; i < gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS); i++) {
+        const {name} = gl.getActiveUniform(program, i);
+        uniforms[name] = gl.getUniformLocation(program, name);
+      }
+      this.programs[mode] = {program, uniforms};
+    }
     this.mesh = createMeshBuffers(gl);
-    this.uniforms = {};
-    for (const name of ['uModel', 'uView', 'uProjection', 'uColor'])
-      this.uniforms[name] = gl.getUniformLocation(this.program, name);
+    this.textures = createTextures(gl);
     gl.enable(gl.DEPTH_TEST);
     gl.clearColor(0.035, 0.063, 0.095, 1);
   }
 
   setMesh(mesh) { this.mesh.update(mesh); }
 
-  render(camera, modelMatrix, color) {
-    const {gl, uniforms: u} = this;
+  render(camera, modelMatrix, color, options = {mode: 'wireframe'}) {
+    const gl = this.gl;
+    const {program, uniforms: u} = this.programs[options.mode];
+    const wire = options.mode === 'wireframe';
     gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.useProgram(this.program);
+    gl.useProgram(program);
     gl.uniformMatrix4fv(u.uModel, false, modelMatrix);
     gl.uniformMatrix4fv(u.uView, false, camera.viewMatrix);
     gl.uniformMatrix4fv(u.uProjection, false, camera.projectionMatrix);
     gl.uniform3fv(u.uColor, color);
-    this.mesh.draw(true);
+    if (!wire) {
+      gl.uniform3fv(u.uEye, camera.position);
+      gl.uniform3fv(u.uLight, options.light);
+      gl.uniform1f(u.uAmbient, options.ambient);
+      gl.uniform1f(u.uDiffuse, options.diffuse);
+      gl.uniform1f(u.uSpecular, options.specular);
+      gl.uniform1f(u.uShine, options.shine);
+      gl.uniform1i(u.uMapped, options.mapped);
+      gl.uniform2fv(u.uRepeat, options.repeat);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, this.textures[options.texture]);
+      gl.uniform1i(u.uTexture, 0);
+    }
+    this.mesh.draw(wire);
   }
 
   dispose() {
     this.mesh.dispose();
-    this.gl.deleteProgram(this.program);
+    for (const texture of Object.values(this.textures)) this.gl.deleteTexture(texture);
+    for (const {program} of Object.values(this.programs)) this.gl.deleteProgram(program);
   }
 }
