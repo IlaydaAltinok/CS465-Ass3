@@ -7,24 +7,42 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header><strong>Surface Studio</strong><span>CS465 / 03</span></header>
+  <header>
+    <strong><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <circle cx="16" cy="16" r="14"/><g transform="rotate(-32 16 16)"><ellipse cx="16" cy="16" rx="7" ry="14"/><ellipse cx="16" cy="16" rx="14" ry="6"/><path d="M2 16h28"/></g>
+    </svg> Surface Studio</strong>
+    <nav><button form="controls" type="reset">Sıfırla</button><button id="save" type="button">PNG indir ↓</button></nav>
+  </header>
   <main>
     <section>
+      <div class="scene"><span>01</span> Test küresi</div>
+      <div id="badge"></div>
       <canvas aria-label="Gölgelendirme test küresi"></canvas>
       <p id="status" role="status">WebGL 2 yükleniyor…</p>
     </section>
     <aside>
       <form id="controls">
-        <small>01 / GÖLGELENDİRME</small>
+        <h2>Gölgelendirme</h2>
         <div class="modes">
           <label><input type="radio" name="mode" value="wireframe">Wireframe</label>
           <label><input type="radio" name="mode" value="gouraud">Gouraud</label>
           <label><input type="radio" name="mode" value="phong" checked>Phong</label>
         </div>
-        <label>Renk <input type="color" value="#63e6c2" id="color"></label>
         <div id="grid"></div>
+        <h2>Malzeme</h2>
+        <div id="presets"></div>
+        <label>Yüzey rengi <span id="hex"></span><input type="color" value="#63e6c2" id="color"></label>
         <fieldset id="shaded">
-          <label><small>02 / DOKU</small><input aria-label="Dokuyu etkinleştir" type="checkbox" id="mapped"></label>
+          <label class="row">Çevre yansıması<input type="checkbox" id="reflect" checked></label>
+          <div id="notice" role="status"></div>
+          <fieldset id="environment">
+            <label>Panorama <select id="scene">
+              <option value="studio_small_08">Stüdyo</option>
+              <option value="venice_sunset">Venedik</option>
+            </select></label>
+            <div id="reflection"></div>
+          </fieldset>
+          <label class="row">Doku<input aria-label="Dokuyu etkinleştir" type="checkbox" id="mapped"></label>
           <fieldset id="mapping">
             <label>Desen <select id="texture">
               <option value="checker">Dama</option>
@@ -39,10 +57,9 @@
             <div role="status" id="feedback"></div>
             <div id="repeat"></div>
           </fieldset>
-          <details open><summary>03 / MALZEME</summary><div id="material"></div></details>
-          <details><summary>04 / IŞIK KONUMU</summary><div id="light"></div></details>
+          <details><summary>Malzeme ayarları</summary><div id="material"></div></details>
+          <details><summary>Işık konumu</summary><div id="light"></div></details>
         </fieldset>
-        <footer><button type="reset">Sıfırla</button><button id="save" type="button">PNG indir ↓</button></footer>
       </form>
     </aside>
   </main>

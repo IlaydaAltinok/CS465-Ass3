@@ -23,11 +23,24 @@ export class Renderer {
     this.mesh = createMeshBuffers(gl);
     this.textures = createTextures(gl);
     await loadMaterials(gl, this.textures);
+    this.pending = new Map();
     gl.enable(gl.DEPTH_TEST);
     gl.clearColor(0.035, 0.063, 0.095, 1);
   }
 
   setMesh(mesh) { this.mesh.update(mesh); }
+
+  prepareEnvironment(name) {
+    if (this.textures[name]) return;
+    if (!this.pending.has(name)) {
+      const url = new URL('../../assets/textures/' + name + '.jpg', import.meta.url);
+      const request = loadImageTexture(this.gl, url, true).then(texture => {
+        this.textures[name] = texture;
+      }).finally(() => this.pending.delete(name));
+      this.pending.set(name, request);
+    }
+    return this.pending.get(name);
+  }
 
   async setCustomTexture(file) {
     const url = URL.createObjectURL(file);
@@ -63,6 +76,14 @@ export class Renderer {
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, this.textures[options.texture]);
       gl.uniform1i(u.uTexture, 0);
+      gl.activeTexture(gl.TEXTURE1);
+      const environment = this.textures[options.environment];
+      gl.bindTexture(gl.TEXTURE_2D, environment ?? this.textures.checker);
+      gl.uniform1i(u.uEnvironment, 1);
+      gl.uniform1f(u.uReflection, environment ? options.reflection : 0);
+      gl.uniform1f(u.uTurn, (options.angle ?? 0) / 360);
+      gl.uniform1f(u.uMetal, options.metal ?? 0);
+      gl.activeTexture(gl.TEXTURE0);
     }
     this.mesh.draw(wire);
   }

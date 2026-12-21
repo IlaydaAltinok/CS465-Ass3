@@ -26,6 +26,16 @@ white and both repeat counts to one.
 
 ## Texture credits
 
+Environment mapping uses the world-space reflection direction to sample a
+latitude-longitude panorama. Gouraud interpolates vertex reflection vectors.
+Phong computes the reflection per fragment. Choose a material, then adjust
+reflection strength, rotation and metallic tint independently of UV mapping.
+The selected panorama loads on demand and is cached at 2048 × 1024.
+
+- [Studio Small 08](https://polyhaven.com/a/studio_small_08) and
+  [Venice Sunset](https://polyhaven.com/a/venice_sunset) from Poly Haven,
+  CC0 tone-mapped panoramas.
+
 - [Earth Day Map, Solar System Scope](https://www.solarsystemscope.com/textures/)
   under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
   The original map is included unchanged and projected onto a shaded

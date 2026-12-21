@@ -12,6 +12,9 @@ async function start() {
   const c = Math.cos(0.4), s = Math.sin(0.4);
   const model = new Float32Array([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]);
   let options, mesh;
+  let pending;
+  const save = document.querySelector('#save');
+  const notice = document.querySelector('#notice');
 
   function draw() {
     renderer.render(testCamera(canvas.width / canvas.height), model, options.color, options);
@@ -23,12 +26,31 @@ async function start() {
     }
     options = next;
     draw();
+    const request = next.mode !== 'wireframe' && next.reflection > 0
+      ? renderer.prepareEnvironment(next.environment) : undefined;
+    if (request !== pending) {
+      pending = request;
+      save.disabled = Boolean(request);
+      notice.textContent = request ? 'Panorama yükleniyor…' : '';
+      request?.then(() => {
+        if (pending !== request) return;
+        draw();
+        notice.textContent = '';
+      }).catch(() => {
+        if (pending === request) notice.textContent = 'Panorama yüklenemedi. Yansıma kapalı.';
+      }).finally(() => {
+        if (pending === request) {
+          pending = undefined;
+          save.disabled = false;
+        }
+      });
+    }
     const primitives = next.mode === 'wireframe'
       ? mesh.wireframeIndices.length / 2 + ' çizgi'
       : mesh.indices.length / 3 + ' üçgen';
-    status.textContent = 'Test küresi · ' + mesh.positions.length / 3 + ' vertex · ' + primitives;
+    status.textContent = mesh.positions.length / 3 + ' vertex · ' + primitives;
   }, file => renderer.setCustomTexture(file));
-  document.querySelector('#save').addEventListener('click', () => {
+  save.addEventListener('click', () => {
     draw();
     const link = document.createElement('a');
     link.download = 'surface-' + options.mode + '.png';

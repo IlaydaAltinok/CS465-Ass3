@@ -4,5 +4,6 @@ in vec3 vPosition, vNormal;
 #include "surface.glsl"
 #include "lighting.glsl"
 void main() {
-    outColor = surface(illuminate(vPosition, vNormal));
+    vec3 direction = reflect(normalize(vPosition - uEye), normalize(vNormal));
+    outColor = surface(illuminate(vPosition, vNormal), direction);
 }

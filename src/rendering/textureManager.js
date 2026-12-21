@@ -1,15 +1,23 @@
-export async function loadImageTexture(gl, url) {
+export async function loadImageTexture(gl, url, panorama = false) {
   const image = new Image();
   image.src = url;
   await image.decode();
   const limit = gl.getParameter(gl.MAX_TEXTURE_SIZE);
-  if (Math.max(image.naturalWidth, image.naturalHeight) > limit)
+  if (!panorama && Math.max(image.naturalWidth, image.naturalHeight) > limit)
     throw Error('Görselin her kenarı en fazla ' + limit + ' piksel olabilir.');
   const texture = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, texture);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
   try {
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    let source = image;
+    if (panorama) {
+      source = document.createElement('canvas');
+      source.width = Math.min(2048, limit);
+      source.height = source.width / 2;
+      source.getContext('2d').drawImage(image, 0, 0, source.width, source.height);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    }
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
     gl.generateMipmap(gl.TEXTURE_2D);
     if (gl.getError() !== gl.NO_ERROR) throw Error('Doku belleğe aktarılamadı.');
     return texture;
