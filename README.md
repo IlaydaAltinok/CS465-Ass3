@@ -1,7 +1,11 @@
 # CS465-Ass3
 
-Run `python -m http.server 8000 --bind 127.0.0.1` from this directory.
-Open http://127.0.0.1:8000/ in a WebGL 2 browser.
+Double-click `index.html` in a WebGL 2 browser. This file works by itself, offline.
+
+For development, edit `studio.html`, `style.css`, and the files under `src/`.
+Run `node server.mjs` and open http://127.0.0.1:8000/ to preview source changes.
+Run `node build.mjs` to refresh the self-contained `index.html` before sharing it.
+Neither command requires installed packages.
 
 Select an ellipsoid or toroid and adjust its half dimensions and exponents.
 Drag to orbit, Shift-drag or right-drag to pan, and scroll to zoom.
@@ -18,10 +22,10 @@ Both sample the texture per fragment and leave specular highlights untinted.
 
 See [integration notes](docs/integration.md) for mesh and camera formats.
 
-Open [captures.html](captures.html) on the same server to regenerate the two
+Click **View both texture examples** to regenerate the two
 1600 × 1200 PNGs in [screenshots](screenshots). Click either preview to save it.
 These fixed superellipsoid and supertoroid examples use the application's
-Phong shaders and UV textures, independently of the interactive scene.
+mesh generator, Phong shaders and UV textures with fixed camera and material settings.
 
 Enable Texture mapping in Gouraud or Phong mode to select a texture. Local PNG, JPEG
 and WebP files stay in the browser. Selecting a photo resets the tint to

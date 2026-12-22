@@ -1,6 +1,6 @@
 import { loadProgram } from './shaderUtils.js';
 import { createMeshBuffers } from './meshBuffers.js';
-import { createTextures, loadImageTexture, loadMaterials } from './textureManager.js';
+import { createTextures, loadImageTexture, loadMaterials, textureURL } from './textureManager.js';
 
 export class Renderer {
   constructor(canvas) {
@@ -33,7 +33,7 @@ export class Renderer {
   prepareEnvironment(name) {
     if (this.textures[name]) return;
     if (!this.pending.has(name)) {
-      const url = new URL('../../assets/textures/' + name + '.jpg', import.meta.url);
+      const url = textureURL(name);
       const request = loadImageTexture(this.gl, url, true).then(texture => {
         this.textures[name] = texture;
       }).finally(() => this.pending.delete(name));

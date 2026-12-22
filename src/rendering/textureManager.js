@@ -1,3 +1,8 @@
+export function textureURL(name) {
+  const embedded = document.getElementById('texture-' + name);
+  return embedded ? embedded.textContent : new URL('../../assets/textures/' + name + '.jpg', import.meta.url);
+}
+
 export async function loadImageTexture(gl, url, panorama = false) {
   const image = new Image();
   image.src = url;
@@ -32,7 +37,7 @@ export async function loadImageTexture(gl, url, panorama = false) {
 export async function loadMaterials(gl, textures) {
   const files = {earth: 'earth', marble: 'marble_01', wood: 'wood_table_001'};
   await Promise.all(Object.entries(files).map(async ([key, file]) => {
-    const url = new URL('../../assets/textures/' + file + '.jpg', import.meta.url);
+    const url = textureURL(file);
     textures[key] = await loadImageTexture(gl, url);
   }));
 }

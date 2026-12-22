@@ -1,7 +1,13 @@
-async function source(path) {
+async function shaderText(path) {
+  const embedded = document.getElementById('shader-' + path);
+  if (embedded) return embedded.textContent;
   const response = await fetch(new URL('../shaders/' + path, import.meta.url));
   if (!response.ok) throw Error(path + ' HTTP ' + response.status);
-  let code = await response.text();
+  return response.text();
+}
+
+async function source(path) {
+  let code = await shaderText(path);
   for (const [directive, file] of code.matchAll(/^#include "([a-z]+\.glsl)"$/gm)) {
     code = code.replace(directive, await source(file));
   }

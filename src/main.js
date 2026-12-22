@@ -58,7 +58,7 @@ async function start() {
   save.addEventListener('click', () => {
     draw();
     const link = document.createElement('a');
-    link.download = 'surface-' + options.mode + '.png';
+    link.download = options.geometry.surface + '-' + options.mode + '.png';
     link.href = canvas.toDataURL('image/png');
     link.click();
   });
@@ -69,7 +69,7 @@ async function start() {
   }).observe(canvas);
 }
 
-start().catch(error => {
+await start().catch(error => {
   status.textContent = error.message;
   console.error(error);
 });

@@ -5,7 +5,7 @@ header, strong, nav, label, .scene { display:flex; align-items:center }
 header, label { justify-content:space-between }
 header { height:66px; padding:0 24px; border-bottom:1px solid var(--line); background:#0e1722 }
 strong { gap:11px; font-size:19px; letter-spacing:-.6px }
-svg, output { color:var(--mint) }
+a, svg, output { color:var(--mint) }
 nav { gap:10px }
 button, select, .modes label, input::file-selector-button { font:inherit; color:inherit; background:#1c2a39; border:1px solid #304051; border-radius:8px; padding:8px 14px; cursor:pointer }
 button:hover, select:hover, .modes label:hover { background:#2a3c4d }
@@ -24,6 +24,7 @@ canvas { touch-action:none; cursor:grab; display:block; width:100%; height:calc(
 .scene span, #badge, output, #hex, #status { font:12px ui-monospace,Consolas,monospace }
 .scene span { color:var(--muted); padding-right:10px; border-right:1px solid #405163 }
 #badge { top:19px; right:24px; color:var(--mint); text-transform:uppercase; letter-spacing:1px; padding:5px 10px; border-radius:20px; background:#11302e }
+#status a { pointer-events:auto }
 #status { bottom:20px; left:24px; color:var(--muted); margin:0; max-width:90%; overflow-wrap:anywhere }
 aside { background:var(--panel); border-left:1px solid var(--line); padding:20px 22px 32px; height:calc(100dvh - 66px); overflow:auto; scrollbar-width:thin; scrollbar-color:#3a4e61 transparent }
 fieldset { padding:0; border:0; margin:0; min-width:0 }
