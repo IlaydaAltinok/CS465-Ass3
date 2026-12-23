@@ -1,3 +1,6 @@
+İlayda Altınok 22201687
+Emir Said Bakan 22302852
+
 # CS465-Ass3
 
 Double-click `index.html` in a WebGL 2 browser. This file works by itself, offline.
